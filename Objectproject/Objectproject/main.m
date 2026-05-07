@@ -1,27 +1,26 @@
 #import "rectangular.h"
+#import "trapezoid.h"
 
 int main(int argc, const char * argv[]) {
     @autoreleasepool {
-        // Объявление переменных для ввода длины и ширины
-        float length;
-        float width;
-        
-        // Создание экземпляра класса, его объявление, инициализация и выделение памяти
+        // === ПРЯМОУГОЛЬНИК ===
         Rectangular *ExampleRectangular = [[Rectangular alloc] init];
-
-        // Запись значений для расчета площади и периметра
         ExampleRectangular.lengthRectangular = 24.31;
         ExampleRectangular.widthRectangular = 16.24;
-
-        // Присвоение переменных значений длины и ширины
-        length = [ExampleRectangular lengthRectangular];
-        width = [ExampleRectangular widthRectangular];
-
-        // Вывод значений ширины и длины
-        NSLog(@"length= %.2f,\nwidth= %.2f", length, width);
-
-        // Вывод рассчитанных значений площади и периметра
-        NSLog(@"square= %.2f,\nperimeter= %.2f", [ExampleRectangular square], [ExampleRectangular perimeter]);
+        
+        NSLog(@"=== ПРЯМОУГОЛЬНИК ===");
+        NSLog(@"length= %.2f, width= %.2f", [ExampleRectangular lengthRectangular], [ExampleRectangular widthRectangular]);
+        NSLog(@"square= %.2f, perimeter= %.2f", [ExampleRectangular square], [ExampleRectangular perimeter]);
+        
+        // === ТРАПЕЦИЯ ===
+        Trapezoid *ExampleTrapezoid = [[Trapezoid alloc] init];
+        ExampleTrapezoid.heightTrapezoid = 10.0;
+        ExampleTrapezoid.baseTop = 8.0;
+        ExampleTrapezoid.baseBottom = 14.0;
+        
+        NSLog(@"\n=== ТРАПЕЦИЯ ===");
+        NSLog(@"height= %.2f, top base= %.2f, bottom base= %.2f", [ExampleTrapezoid heightTrapezoid], [ExampleTrapezoid baseTop], [ExampleTrapezoid baseBottom]);
+        NSLog(@"square= %.2f, perimeter= %.2f", [ExampleTrapezoid square], [ExampleTrapezoid perimeter]);
     }
     return 0;
 }
